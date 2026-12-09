@@ -194,12 +194,12 @@ The professor's card (`sooyeon-ji.md`) shows her photo, name, title, department 
 ## 7. Add news
 
 1. Copy `src/content/news/_template.md` to a new file, e.g. `src/content/news/2027-03-new-paper.md`.
-2. Fill in `title`, `date`, `category` and `description`. `date` is `YYYY-MM-DD`. If the exact day is unknown, use the month in quotes (`date: "2025-12"`, shown as "Dec 2025") or just the year (`date: 2025`).
+2. Fill in `title`, `date`, `category` and `description`. `date` is `YYYY-MM-DD`; the site shows month and year (e.g. "Sep 2024"). If the exact day is unknown, use the month in quotes (`date: "2025-12"`, shown as "Dec 2025") or just the year (`date: 2025`).
    Categories: `publication`, `award`, `conference`, `member`, `announcement`, `activity`, `achievement`.
 3. Optional: `image` (in `public/images/news/`), `link` and `linkText` for an external page.
 4. If you write text below the front matter, the item gets its own page; otherwise it is shown only in the list.
 
-The newest two items appear on the homepage automatically as compact rows (year, category, headline).
+The newest two items appear on the homepage automatically as compact rows (month and year, category, headline).
 
 ## 8. Activate recruitment
 

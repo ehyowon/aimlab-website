@@ -7,7 +7,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import { getNews, NEWS_LABELS } from '../lib/content';
-import { url } from '../lib/utils';
+import { url, newsDate, newsIsoDate } from '../lib/utils';
 
 const news = (await getNews()).slice(0, 2);
 const newsHref = (item: (typeof news)[number]) =>
@@ -28,7 +28,7 @@ const isExternal = (href: string) => /^https?:/.test(href) || href.endsWith('.pd
               return (
                 <li>
                   <span class="meta">
-                    <time datetime={String(item.data.date.getUTCFullYear())}>{item.data.date.getUTCFullYear()}</time>
+                    <time datetime={newsIsoDate(item.data)}>{newsDate(item.data)}</time>
                     <span class="cat">{NEWS_LABELS[item.data.category]}</span>
                   </span>
                   {href ? (

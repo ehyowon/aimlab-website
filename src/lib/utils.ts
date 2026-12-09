@@ -57,11 +57,11 @@ export const formatMonth = (d: Date) => monthFmt.format(d).replace('Sept', 'Sep'
 export const isoDate = (d: Date) => d.toISOString().slice(0, 10);
 
 type NewsDate = { date: Date; precision: 'year' | 'month' | 'day' };
-/** News dates: "9 Dec 2026", "Dec 2025" (month known) or "2025" (year known). */
+/** News dates are shown as month and year ("Dec 2025"), or just "2025" when only the year is known. */
 export const newsDate = (d: NewsDate) =>
-  d.precision === 'year' ? String(d.date.getUTCFullYear()) : d.precision === 'month' ? formatMonth(d.date) : formatDate(d.date);
+  d.precision === 'year' ? String(d.date.getUTCFullYear()) : formatMonth(d.date);
 export const newsIsoDate = (d: NewsDate) =>
-  d.precision === 'year' ? String(d.date.getUTCFullYear()) : d.precision === 'month' ? isoDate(d.date).slice(0, 7) : isoDate(d.date);
+  d.precision === 'year' ? String(d.date.getUTCFullYear()) : isoDate(d.date).slice(0, 7);
 
 /** The lab contact email: lab address if set, otherwise the PI's. */
 export const contactEmail = (): string | null => site.contact.email ?? site.contact.piEmail ?? null;
