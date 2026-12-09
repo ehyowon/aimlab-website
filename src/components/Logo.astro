@@ -1,26 +1,36 @@
 ---
 /**
- * AIM Lab mark: a disc built from horizontal scan lines — an image being
- * acquired line by line — with the current line picked out in teal.
+ * AIM Lab mark: a neural network drawn in the shape of the brain (top-down
+ * view, two hemispheres). Nodes are neurons of a network; the two teal nodes
+ * on the midline join the hemispheres — brain + deep learning in one mark.
+ * Geometry is shared with public/favicon.svg and public/og-image.png.
  */
 interface Props { size?: number; inverted?: boolean; class?: string }
 const { size = 34, inverted = false, class: cls } = Astro.props;
-const N = 9;
-const R = 11;
-const lines = Array.from({ length: N }, (_, i) => {
-  const y = -R + ((i + 0.5) * 2 * R) / N;
-  const half = Math.sqrt(Math.max(0, R * R - y * y));
-  return { y: 16 + y, x1: 16 - half, x2: 16 + half, active: i === 5 };
-});
+
+const BG = inverted ? '#ffffff' : '#0b1f3a';
+const FG = inverted ? '#0b1f3a' : '#ffffff';
+const ACCENT = inverted ? '#2f6770' : '#6fb0ba';
+
+const S = 0.36; // scale from the 96px design grid to the 32px icon
+const C = 16;
+const p = (x: number, y: number) => [C + x * S, C + y * S].map((v) => +v.toFixed(2)) as [number, number];
+
+const hemi = (k: 1 | -1) => {
+  const pt = (x: number, y: number) => p(k * x, y).join(' ');
+  return `M${pt(2, -30)} C${pt(30, -31)} ${pt(34, -8)} ${pt(32, 5)} C${pt(30, 26)} ${pt(15, 32)} ${pt(2, 30)} Z`;
+};
+
+const N = [[-20, -18], [-26, 2], [-14, 18], [-8, -4], [20, -18], [26, 2], [14, 18], [8, -4], [0, -22], [0, 14]].map(([x, y]) => p(x, y));
+const E = [[0, 1], [1, 2], [0, 3], [1, 3], [2, 3], [4, 5], [5, 6], [4, 7], [5, 7], [6, 7], [3, 8], [7, 8], [3, 9], [7, 9], [0, 8], [4, 8], [2, 9], [6, 9]];
 ---
 <svg class={cls} width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-  <rect width="32" height="32" rx="2" fill={inverted ? '#ffffff' : '#0b1f3a'} />
-  {lines.map((l) => (
-    <line
-      x1={l.x1.toFixed(2)} y1={l.y.toFixed(2)} x2={l.x2.toFixed(2)} y2={l.y.toFixed(2)}
-      stroke={l.active ? '#6fb0ba' : inverted ? '#0b1f3a' : '#ffffff'}
-      stroke-width="1.35" stroke-linecap="round"
-      opacity={l.active ? 1 : 0.92}
-    />
-  ))}
+  <rect width="32" height="32" rx="2" fill={BG} />
+  <g fill="none" stroke={FG} stroke-width="0.7" stroke-opacity="0.45" stroke-linejoin="round">
+    <path d={hemi(-1)} /><path d={hemi(1)} />
+  </g>
+  <g stroke={FG} stroke-width="0.75" stroke-opacity="0.75" stroke-linecap="round">
+    {E.map(([a, b]) => <line x1={N[a][0]} y1={N[a][1]} x2={N[b][0]} y2={N[b][1]} />)}
+  </g>
+  {N.map(([x, y], i) => <circle cx={x} cy={y} r={i < 8 ? 1.5 : 1.35} fill={i >= 8 ? ACCENT : FG} />)}
 </svg>

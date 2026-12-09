@@ -295,7 +295,7 @@ src/
 
 - **Colours** (`src/styles/variables.css`): deep navy `#0B1F3A` (identity), warm off-white `#FAF9F6` (background), light grey `#F2F1ED` (secondary sections), desaturated teal `#3B7781` and muted steel blue `#56769C` (accents), near-black `#12161C` (text).
 - **Typography**: Inter (text & headings) and IBM Plex Mono (labels, dates, metadata), self-hosted — no external font requests.
-- **Mark**: a disc drawn from horizontal scan lines — an image being acquired line by line — with the current line in teal (`src/components/Logo.astro`, `public/logo/aim-lab-mark.svg`).
+- **Mark**: a neural network drawn in the shape of the brain (two hemispheres seen from above), with the two midline nodes in teal: brain imaging and deep learning in one symbol (`src/components/Logo.astro`, `public/logo/aim-lab-mark.svg`, `public/favicon.svg`, `public/og-image.png`).
 - **Imagery**: until real figures are available, the site uses figures generated at build time from simple imaging models (`src/lib/visuals.ts`): a synthetic brain phantom, radial k-space sampling, relaxation curves, fibre streamlines and a network feeding a signal model. They are labelled as illustrative. Replace any of them by setting `image:` in the content files.
 
 ## Information still to confirm
