@@ -33,7 +33,7 @@
   /* Semantic */
   --color-bg: var(--paper);
   --color-text: var(--ink-2);
-  --color-heading: var(--navy-950); /* same navy as the footer */
+  --color-heading: var(--ink);
   --color-link: var(--navy-700);
   --color-accent: var(--teal-600);
   --focus: #2f6fb3;
