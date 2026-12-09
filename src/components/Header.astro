@@ -8,7 +8,7 @@ const nav = site.navigation;
 <header class="site-header">
   <div class="container bar">
     <a class="brand" href={url('/')} aria-label={`${site.lab.name} — home`}>
-      <Logo size={34} />
+      <Logo size={34} inverted />
       <span class="brand-text">
         <span class="brand-name">{site.lab.name}</span>
         <span class="brand-sub">{site.lab.fullName ?? site.lab.university}</span>
@@ -54,10 +54,9 @@ const nav = site.navigation;
     position: sticky;
     top: 0;
     z-index: 50;
-    background: color-mix(in srgb, var(--paper) 94%, transparent);
-    backdrop-filter: saturate(140%) blur(8px);
-    -webkit-backdrop-filter: saturate(140%) blur(8px);
-    border-bottom: 1px solid var(--line);
+    /* same navy as the footer */
+    background: var(--navy-950);
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
   }
   .bar {
     height: var(--header-h);
@@ -71,20 +70,23 @@ const nav = site.navigation;
     align-items: center;
     gap: 0.75rem;
     text-decoration: none;
-    color: var(--ink);
+    color: #ffffff;
     min-width: 0;
   }
   .brand-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
-  .brand-name { font-weight: 650; font-size: 1.125rem; letter-spacing: -0.02em; color: var(--navy-900); }
+  .brand-name { font-weight: 650; font-size: 1.125rem; letter-spacing: -0.02em; color: #ffffff; }
   .brand-sub {
     font-family: var(--font-mono);
     font-size: 0.6875rem;
     letter-spacing: 0.02em;
-    color: var(--muted);
+    color: var(--navy-300);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
+
+  /* keyboard focus ring visible on the dark header */
+  .site-header :focus-visible { outline-color: #9fd0d8; }
 
   .nav { display: flex; align-items: center; }
   .nav-list { display: flex; list-style: none; gap: 0.25rem; }
@@ -94,7 +96,7 @@ const nav = site.navigation;
     padding: 0.5rem 0.7rem;
     font-size: 0.9rem;
     font-weight: 500;
-    color: var(--ink-2);
+    color: #c3cddb;
     text-decoration: none;
   }
   .nav-link::after {
@@ -104,14 +106,14 @@ const nav = site.navigation;
     right: 0.7rem;
     bottom: -1px;
     height: 2px;
-    background: var(--navy-900);
+    background: #6fb0ba;
     transform: scaleX(0);
     transform-origin: left;
     transition: transform var(--dur) var(--ease);
   }
-  .nav-link:hover { color: var(--navy-900); }
+  .nav-link:hover { color: #ffffff; }
   .nav-link:hover::after { transform: scaleX(0.4); }
-  .nav-link.active { color: var(--navy-900); }
+  .nav-link.active { color: #ffffff; }
   .nav-link.active::after { transform: scaleX(1); }
 
   .menu-toggle {
@@ -122,7 +124,7 @@ const nav = site.navigation;
     border: 0;
     background: transparent;
     cursor: pointer;
-    color: var(--navy-900);
+    color: #ffffff;
   }
   .menu-icon { position: relative; display: block; width: 20px; height: 10px; margin: auto; }
   .menu-icon span {
@@ -146,9 +148,9 @@ const nav = site.navigation;
       flex-direction: column;
       gap: 0;
       padding: var(--sp-3) var(--gutter) var(--sp-6);
-      background: var(--paper);
-      border-bottom: 1px solid var(--line);
-      box-shadow: 0 24px 40px -24px rgb(11 31 58 / 0.25);
+      background: var(--navy-950);
+      border-bottom: 1px solid rgb(255 255 255 / 0.08);
+      box-shadow: 0 24px 40px -24px rgb(7 22 41 / 0.5);
       visibility: hidden;
       opacity: 0;
       transform: translateY(-6px);
@@ -160,7 +162,7 @@ const nav = site.navigation;
       transform: none;
       transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
     }
-    .nav-list li { border-bottom: 1px solid var(--line); }
+    .nav-list li { border-bottom: 1px solid rgb(255 255 255 / 0.1); }
     .nav-link { display: flex; padding: 0.95rem 0; font-size: 1.05rem; }
     .nav-link::after { left: 0; right: auto; width: 2px; height: 1.1em; top: 50%; bottom: auto; transform: translate(-0.75rem, -50%) scaleY(0); }
     .nav-link.active::after { transform: translate(-0.75rem, -50%) scaleY(1); }
