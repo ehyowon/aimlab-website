@@ -194,7 +194,7 @@ The professor's card (`sooyeon-ji.md`) shows her photo, name, title, department 
 ## 7. Add news
 
 1. Copy `src/content/news/_template.md` to a new file, e.g. `src/content/news/2027-03-new-paper.md`.
-2. Fill in `title`, `date`, `category` and `description`. `date` is `YYYY-MM-DD`, or just the year (e.g. `date: 2025`) when the exact date is unknown — the site then shows only the year.
+2. Fill in `title`, `date`, `category` and `description`. `date` is `YYYY-MM-DD`. If the exact day is unknown, use the month in quotes (`date: "2025-12"`, shown as "Dec 2025") or just the year (`date: 2025`).
    Categories: `publication`, `award`, `conference`, `member`, `announcement`, `activity`, `achievement`.
 3. Optional: `image` (in `public/images/news/`), `link` and `linkText` for an external page.
 4. If you write text below the front matter, the item gets its own page; otherwise it is shown only in the list.
@@ -313,7 +313,6 @@ The following were not available from verified sources and are left as editable 
 - [ ] Current projects for each research area
 - [ ] Open positions, funding and admission details → `src/content/pages/join-us.md` (then enable recruitment)
 - [ ] Founding date of AIM Lab (the 2024 appointment news item deliberately does not claim it) → `src/content/news/2024-09-appointment.md`
-- [ ] Date of the "website launch" news item → `src/content/news/2026-12-website-launch.md`
 - [ ] Department web page link → `lab.departmentUrl`
 
 **Sources used**: Prof. Sooyeon Ji's personal website (<https://sites.google.com/view/sooyeonji/home>) for biography, appointments, education, awards and selected publications; Crossref for DOI, volume and page numbers of each publication.

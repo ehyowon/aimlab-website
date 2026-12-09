@@ -51,15 +51,17 @@ export function isActive(href: string, pathname: string): boolean {
 const dateFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const monthFmt = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 
-export const formatDate = (d: Date) => dateFmt.format(d);
-export const formatMonth = (d: Date) => monthFmt.format(d);
+// en-GB writes September as "Sept"; use the usual three-letter form.
+export const formatDate = (d: Date) => dateFmt.format(d).replace('Sept', 'Sep');
+export const formatMonth = (d: Date) => monthFmt.format(d).replace('Sept', 'Sep');
 export const isoDate = (d: Date) => d.toISOString().slice(0, 10);
 
-/** News dates: "9 Dec 2026", or just "2025" when only the year is known. */
-export const newsDate = (d: { date: Date; yearOnly: boolean }) =>
-  d.yearOnly ? String(d.date.getUTCFullYear()) : formatDate(d.date);
-export const newsIsoDate = (d: { date: Date; yearOnly: boolean }) =>
-  d.yearOnly ? String(d.date.getUTCFullYear()) : isoDate(d.date);
+type NewsDate = { date: Date; precision: 'year' | 'month' | 'day' };
+/** News dates: "9 Dec 2026", "Dec 2025" (month known) or "2025" (year known). */
+export const newsDate = (d: NewsDate) =>
+  d.precision === 'year' ? String(d.date.getUTCFullYear()) : d.precision === 'month' ? formatMonth(d.date) : formatDate(d.date);
+export const newsIsoDate = (d: NewsDate) =>
+  d.precision === 'year' ? String(d.date.getUTCFullYear()) : d.precision === 'month' ? isoDate(d.date).slice(0, 7) : isoDate(d.date);
 
 /** The lab contact email: lab address if set, otherwise the PI's. */
 export const contactEmail = (): string | null => site.contact.email ?? site.contact.piEmail ?? null;

@@ -150,8 +150,12 @@ const news = defineCollection({
   loader: glob({ pattern: '**/[^_]*.md', base: './src/content/news' }),
   schema: z.object({
     title: z.string(),
-    /** YYYY-MM-DD, or just a year (e.g. 2025) when the exact date is not known */
-    date: z.union([z.number().int().min(1900).max(2100), z.coerce.date()]),
+    /** YYYY-MM-DD; or "YYYY-MM" (e.g. "2025-12") or a year (e.g. 2025) when the exact day is not known */
+    date: z.union([
+      z.number().int().min(1900).max(2100),
+      z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),
+      z.coerce.date(),
+    ]),
     category: z
       .enum(['publication', 'award', 'conference', 'member', 'announcement', 'activity', 'achievement'])
       .default('announcement'),
@@ -164,8 +168,14 @@ const news = defineCollection({
   }).transform((d) => ({
     ...d,
     /** true when only the year is known — shown as "2025" */
-    yearOnly: typeof d.date === 'number',
-    date: typeof d.date === 'number' ? new Date(Date.UTC(d.date, 0, 1)) : d.date,
+    /** how precisely the date is known: shown as "2025", "Dec 2025" or "9 Dec 2026" */
+    precision: (typeof d.date === 'number' ? 'year' : typeof d.date === 'string' ? 'month' : 'day') as 'year' | 'month' | 'day',
+    date:
+      typeof d.date === 'number'
+        ? new Date(Date.UTC(d.date, 0, 1))
+        : typeof d.date === 'string'
+          ? new Date(Date.UTC(Number(d.date.slice(0, 4)), Number(d.date.slice(5, 7)) - 1, 1))
+          : d.date,
   })),
 });
 
