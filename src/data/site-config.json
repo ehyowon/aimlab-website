@@ -43,7 +43,7 @@
   },
 
   "recruitment": {
-    "enabled": true,
+    "enabled": false,
     "_enabled": "Set to true ONLY after the PI confirms recruitment is open. false hides the banner on every page.",
     "showOnAllPages": true,
     "badge": "NOW RECRUITING",
