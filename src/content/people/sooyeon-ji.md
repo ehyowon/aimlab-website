@@ -1,7 +1,7 @@
 ---
 # Principal Investigator — facts from https://sites.google.com/view/sooyeonji/home
-# The People page shows only: photo, name, title, department, personal website
-# and Google Scholar. The biography, appointments, education and awards below
+# The People page shows: photo, name, title, department, and icon links for
+# personal website, email, Google Scholar and CV (links from her homepage). The biography, appointments, education and awards below
 # are kept for reference but are not currently displayed.
 name: Sooyeon Ji
 nameNative: 지수연

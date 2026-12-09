@@ -189,7 +189,7 @@ Every card shows a portrait and the name. Without a photo, a neutral silhouette 
 1. Put a portrait image in `public/images/people/`, e.g. `public/images/people/이효원.jpg`. Frames are **4:5 (portrait)**; images are cropped to fill it, so a 4:5 photo of at least 400 × 500 px works best.
 2. In the person's file, set `photo: /images/people/이효원.jpg`.
 
-The professor's card (`sooyeon-ji.md`) shows her photo, name, title, department and links to her personal website and Google Scholar. Her title and department come from `contact.piTitle` and `lab.department` in `site-config.json`. The biography and CV lists in her file are kept for reference but are not displayed.
+The professor's card (`sooyeon-ji.md`) shows her photo, name, title, department and icon links (personal website, email, Google Scholar, CV — set in her file). Her title and department come from `contact.piTitle` and `lab.department` in `site-config.json`. The biography and CV lists in her file are kept for reference but are not displayed.
 
 ## 7. Add news
 

@@ -47,9 +47,16 @@ const sections = [
             </p>
             <p class="pi-title">{site.contact.piTitle}</p>
             <p class="pi-dept">{site.lab.department}<br />{site.lab.university}</p>
-            {(personalSite || scholar) && (
-              <IconLinks name={`Prof. ${pi.data.name}`} website={personalSite} scholar={scholar} align="start" />
-            )}
+            <IconLinks
+              name={`Prof. ${pi.data.name}`}
+              website={personalSite}
+              email={pi.data.email}
+              scholar={scholar}
+              github={pi.data.github}
+              linkedin={pi.data.linkedin}
+              cv={pi.data.cv}
+              align="start"
+            />
           </div>
         </div>
       </section>
