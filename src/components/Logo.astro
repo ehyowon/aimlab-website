@@ -19,7 +19,7 @@ const p = (x: number, y: number) => [C + x * S, C + y * S].map((v) => +v.toFixed
 
 const hemi = (k: 1 | -1) => {
   const pt = (x: number, y: number) => p(k * x, y).join(' ');
-  return `M${pt(2, -30)} C${pt(30, -31)} ${pt(34, -8)} ${pt(32, 5)} C${pt(30, 26)} ${pt(15, 32)} ${pt(2, 30)} Z`;
+  return `M${pt(4, -30)} C${pt(30, -31)} ${pt(34, -8)} ${pt(32, 5)} C${pt(30, 26)} ${pt(15, 32)} ${pt(4, 30)} Z`;
 };
 
 const N = [[-20, -18], [-26, 2], [-14, 18], [-8, -4], [20, -18], [26, 2], [14, 18], [8, -4], [0, -22], [0, 14]].map(([x, y]) => p(x, y));
