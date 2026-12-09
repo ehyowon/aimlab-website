@@ -1,0 +1,51 @@
+# =====================================================================
+#  AIM Lab — Conference Posters & Presentations
+# =====================================================================
+#  These are AIM Lab research outputs. Add one entry per poster/talk.
+#  The list is sorted by year (newest first) automatically. While this
+#  file is empty, the section is hidden everywhere on the site.
+#
+#  Required: id, title, authors, conference, year
+#  Optional: type, format, abstractId, location, thumbnail, pdf, url,
+#            researchAreas, note, order
+#
+#  • title       – the exact title, as submitted
+#  • authors     – in their original order, spelled exactly as on the poster
+#  • type        – poster (default) | oral | presentation
+#                  posters are listed under "Conference Posters", oral/presentation
+#                  entries under "Presentations"
+#  • format      – as printed in the programme, e.g. Printed Poster, E-poster
+#  • abstractId  – abstract / submission ID, e.g. 2026_KA-079
+#  • thumbnail   – image in public/images/posters/, e.g. /images/posters/2026-kosmrm.jpg
+#  • pdf         – file in public/posters/, e.g. /posters/2026-kosmrm.pdf (or a full URL)
+#  • researchAreas – ids of research areas (file names in content/research/)
+#  • order       – optional tie-breaker within the same year (lower = first)
+#
+#  TEMPLATE — copy the block below, remove the leading "# " and edit.
+#  Add new entries below the existing ones (order does not matter).
+#
+# - id: 2026-conference-short-title
+#   title: "Exact poster title"
+#   authors: [이효원, 최성준, 지수연]
+#   conference: Annual Meeting of ...
+#   year: 2026
+#   type: poster
+#   format: Printed Poster
+#   abstractId: null
+#   location: null
+#   thumbnail: null
+#   pdf: null
+#   researchAreas: []
+# =====================================================================
+
+- id: icmri2026-feature-fusion-brain-tumor
+  title: "Feature Fusion-Based Brain Tumor Segmentation"
+  authors: [Hyowon Lee, Minchae Cho, Sooyeon Ji]
+  conference: ICMRI
+  year: 2026
+  type: poster
+  format: Printed Poster
+  abstractId: 2026_KA-079
+  thumbnail: /images/posters/icmri2026_KA-079.jpg
+  pdf: /posters/icmri2026_KA-079.pdf
+  researchAreas: [computational-biomedical-imaging]

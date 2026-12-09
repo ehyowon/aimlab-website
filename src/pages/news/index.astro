@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import { getNews } from '../../lib/content';
+
+const news = await getNews();
+const byYear = new Map<number, typeof news>();
+for (const n of news) {
+  const y = n.data.date.getUTCFullYear();
+  if (!byYear.has(y)) byYear.set(y, []);
+  byYear.get(y)!.push(n);
+}
+---
+<BaseLayout title="News" description="News and announcements from AIM Lab.">
+  <PageHeader label="News" title="News & announcements" lead="Publications, awards, conferences, new members and life in the lab." />
+  <section class="section">
+    <div class="container">
+      {news.length === 0 && <p class="placeholder">No news yet.</p>}
+      {[...byYear.entries()].map(([year, items]) => (
+        <section class="year" aria-labelledby={`n${year}`}>
+          <h2 id={`n${year}`} class="year-title">{year}</h2>
+          <div>{items.map((n) => <NewsCard item={n} />)}</div>
+        </section>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .year { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--sp-5); margin-bottom: var(--sp-7); }
+  .year-title { font-family: var(--font-mono); font-weight: 500; font-size: var(--fs-lg); color: var(--navy-900); letter-spacing: 0; padding-top: var(--sp-5); border-top: 1px solid var(--ink); }
+  .year :global(.news:first-child) { border-top-color: var(--ink); }
+  @media (max-width: 700px) {
+    .year { grid-template-columns: 1fr; gap: 0; }
+    .year-title { border-top: 0; padding-top: 0; margin-bottom: var(--sp-3); }
+  }
+</style>

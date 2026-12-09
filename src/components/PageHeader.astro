@@ -1,0 +1,37 @@
+---
+interface Props { label: string; title: string; lead?: string | null }
+const { label, title, lead } = Astro.props;
+---
+<header class="page-header">
+  <div class="container">
+    <p class="label"><span class="tick" aria-hidden="true"></span>{label}</p>
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</header>
+
+<style>
+  .page-header {
+    padding-block: clamp(3rem, 2rem + 4vw, 5.5rem) clamp(2rem, 1.5rem + 2vw, 3.5rem);
+    border-bottom: 1px solid var(--line);
+    background:
+      linear-gradient(to right, var(--line) 1px, transparent 1px) 0 0 / calc(100% / 12) 100%,
+      var(--paper);
+    background-blend-mode: normal;
+    position: relative;
+  }
+  .page-header::before {
+    /* faint 12-column grid, fades out */
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--paper) 70%, transparent), var(--paper) 85%);
+    pointer-events: none;
+  }
+  .container { position: relative; }
+  .label { display: flex; align-items: center; gap: 0.6rem; margin-bottom: var(--sp-5); color: var(--teal-700); }
+  .tick { width: 18px; height: 1px; background: currentColor; }
+  h1 { font-size: var(--fs-3xl); line-height: var(--lh-tight); max-width: 20ch; font-weight: 600; letter-spacing: -0.03em; }
+  .lead { margin-top: var(--sp-5); }
+</style>

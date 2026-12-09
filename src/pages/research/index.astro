@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import SciVisual from '../../components/SciVisual.astro';
+import JoinCTA from '../../components/JoinCTA.astro';
+import { getResearch, getOutputsForArea } from '../../lib/content';
+import { url } from '../../lib/utils';
+
+const areas = await getResearch();
+// Counts include AIM Lab outputs only (posters + confirmed publications).
+const counts = Object.fromEntries(await Promise.all(areas.map(async (a) => [a.id, (await getOutputsForArea(a.id)).count])));
+---
+<BaseLayout title="Research" description="Research directions of AIM Lab: biophysics-informed deep learning, computational biomedical imaging, microstructural and quantitative MRI.">
+  <PageHeader
+    label="Research"
+    title="Research directions"
+    lead="Our research connects machine learning with the physics of biomedical imaging. Each direction below combines methodological development with the goal of clinical relevance."
+  />
+
+  <section class="section">
+    <div class="container">
+      <nav class="toc" aria-label="Research areas">
+        {areas.map((a, i) => (
+          <a href={`#${a.id}`}><span class="label">{String(i + 1).padStart(2, '0')}</span>{a.data.title}</a>
+        ))}
+      </nav>
+
+      <div class="areas">
+        {areas.map((a, i) => (
+          <article class="area" id={a.id}>
+            <SciVisual kind={a.data.visual} image={a.data.image} alt={a.data.imageAlt} />
+            <div class="body">
+              <p class="label num">{String(i + 1).padStart(2, '0')}</p>
+              <h2>{a.data.title}</h2>
+              <p class="summary">{a.data.summary}</p>
+              {a.data.keywords.length > 0 && (
+                <ul class="tags">{a.data.keywords.map((k) => <li class="tag">{k}</li>)}</ul>
+              )}
+              <p class="meta">
+                <a class="link-arrow" href={url(`/research/${a.id}/`)}>Read more<span class="visually-hidden"> about {a.data.title}</span></a>
+                {counts[a.id] > 0 && (
+                  <span class="label count">{counts[a.id]} AIM Lab output{counts[a.id] > 1 ? 's' : ''}</span>
+                )}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <JoinCTA />
+</BaseLayout>
+
+<style>
+  .toc { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); margin-bottom: var(--sp-8); padding-bottom: var(--sp-5); border-bottom: 1px solid var(--line); }
+  .toc a { display: inline-flex; gap: 0.6rem; align-items: baseline; color: var(--ink-2); text-decoration: none; font-size: var(--fs-sm); font-weight: 500; }
+  .toc a .label { color: var(--teal-700); }
+  .toc a:hover { color: var(--navy-900); }
+  .areas { display: grid; gap: var(--sp-8); }
+  .area { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 1rem + 3vw, 4rem); align-items: center; }
+  .area:nth-child(even) :global(.sci) { order: 2; }
+  .num { color: var(--teal-700); margin-bottom: var(--sp-3); }
+  h2 { font-size: var(--fs-xl); letter-spacing: -0.025em; }
+  .summary { margin-top: var(--sp-4); font-size: var(--fs-md); color: var(--ink-2); max-width: 56ch; }
+  .tags { margin-top: var(--sp-5); }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-5); margin-top: var(--sp-6); }
+  .count { font-size: 0.6875rem; }
+  @media (max-width: 799px) {
+    .area { grid-template-columns: 1fr; }
+    .area:nth-child(even) :global(.sci) { order: 0; }
+  }
+</style>

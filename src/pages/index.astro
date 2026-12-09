@@ -1,0 +1,64 @@
+---
+/**
+ * Homepage — intentionally short: hero and the two latest news items.
+ * Everything else lives on the pages in the main navigation.
+ * The recruitment banner is rendered by BaseLayout (see site-config.json).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import { getNews, NEWS_LABELS } from '../lib/content';
+import { url } from '../lib/utils';
+
+const news = (await getNews()).slice(0, 2);
+const newsHref = (item: (typeof news)[number]) =>
+  item.body && item.body.trim() ? url(`/news/${item.id}/`) : item.data.link ?? null;
+const isExternal = (href: string) => /^https?:/.test(href) || href.endsWith('.pdf');
+---
+<BaseLayout isHome>
+  <Hero />
+
+  {news.length > 0 && (
+    <section class="section news" aria-labelledby="news-title">
+      <div class="container news-grid">
+        <h2 id="news-title" class="label">News</h2>
+        <div>
+          <ul class="rows">
+            {news.map((item) => {
+              const href = newsHref(item);
+              return (
+                <li>
+                  <span class="meta">
+                    <time datetime={String(item.data.date.getUTCFullYear())}>{item.data.date.getUTCFullYear()}</time>
+                    <span class="cat">{NEWS_LABELS[item.data.category]}</span>
+                  </span>
+                  {href ? (
+                    <a href={href} target={isExternal(href) ? '_blank' : undefined} rel={isExternal(href) ? 'noopener' : undefined}>{item.data.title}</a>
+                  ) : <span>{item.data.title}</span>}
+                </li>
+              );
+            })}
+          </ul>
+          <a class="link-arrow" href={url('/news/')}>View all news</a>
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .news { padding-block: var(--sp-7); }
+  .news-grid { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: var(--sp-5); }
+  .news-grid > .label { color: var(--teal-700); padding-top: 0.2rem; }
+  .rows { list-style: none; border-top: 1px solid var(--ink); margin-bottom: var(--sp-5); }
+  .rows li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: var(--sp-4); align-items: baseline; padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
+  .meta { display: flex; gap: var(--sp-3); font-family: var(--font-mono); font-size: var(--fs-xs); white-space: nowrap; }
+  .meta time { color: var(--ink); }
+  .meta .cat { color: var(--teal-700); text-transform: uppercase; letter-spacing: var(--tracking-label); }
+  .rows > li > a, .rows > li > span:last-child { color: var(--ink); font-weight: 500; text-decoration: none; }
+  .rows a:hover { color: var(--navy-700); text-decoration: underline; text-decoration-thickness: 1px; }
+
+  @media (max-width: 640px) {
+    .news-grid { grid-template-columns: 1fr; gap: var(--sp-3); }
+    .rows li { grid-template-columns: 1fr; gap: var(--sp-1); }
+  }
+</style>

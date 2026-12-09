@@ -1,0 +1,121 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { getResearch } from '../lib/content';
+import { site, url, contactEmail } from '../lib/utils';
+
+const page = await getEntry('pages', 'join-us');
+if (!page) throw new Error('Missing src/content/pages/join-us.md');
+const { Content } = await render(page);
+const d = page.data;
+const research = await getResearch();
+const email = contactEmail();
+const r = site.recruitment;
+---
+<BaseLayout title="Join Us" description="Opportunities for undergraduate, Master's and Ph.D. students at AIM Lab, HUFS.">
+  <PageHeader label="Join Us" title={d.title} lead={d.lead}>
+    <p class="status">
+      {r.enabled ? (
+        <><span class="dot open" aria-hidden="true"></span>{r.badge} · {r.intake}</>
+      ) : (
+        <><span class="dot" aria-hidden="true"></span>Openings are announced on this page and in the news.</>
+      )}
+    </p>
+  </PageHeader>
+
+  <section class="section">
+    <div class="container two">
+      <div class="prose"><Content /></div>
+      <aside class="topics">
+        <p class="label">Research topics</p>
+        <ul>
+          {research.map((a, i) => (
+            <li><a href={url(`/research/${a.id}/`)}><span class="label">{String(i + 1).padStart(2, '0')}</span>{a.data.title}</a></li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="opp-title">
+    <div class="container">
+      <h2 id="opp-title" class="h2">Opportunities</h2>
+      <div class="opps">
+        {d.opportunities.map((o) => (
+          <article class="opp">
+            <p class="label opp-status">{o.status}</p>
+            <h3>{o.level}</h3>
+            <p>{o.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="skills-title">
+    <div class="container two">
+      <div>
+        <h2 id="skills-title" class="h2">Background &amp; skills</h2>
+        <p class="muted">We value curiosity and rigor more than any specific background. The following are helpful:</p>
+        <ul class="checks">{d.skills.map((s) => <li>{s}</li>)}</ul>
+      </div>
+      <div>
+        <h2 class="h2">How to apply</h2>
+        <ol class="steps">
+          {d.steps.map((s, i) => (
+            <li>
+              <span class="step-n">{String(i + 1).padStart(2, '0')}</span>
+              <div><h3>{s.title}</h3><p>{s.description}</p></div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-band">
+    <div class="container band">
+      <div>
+        <p class="label">Contact</p>
+        <p class="band-title">Prof. {site.contact.piName}</p>
+        <p class="muted">{site.contact.piTitle}, {site.lab.department}, {site.lab.university}</p>
+      </div>
+      {email && <a class="btn" href={`mailto:${email}?subject=${encodeURIComponent('[AIM Lab] Application inquiry')}`}>Email {email}</a>}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .status { display: inline-flex; align-items: center; gap: 0.6rem; margin-top: var(--sp-5); font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); }
+  .dot.open { background: var(--teal-600); }
+  .two { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(2rem, 1rem + 4vw, 5rem); }
+  .topics ul { list-style: none; margin-top: var(--sp-4); border-top: 1px solid var(--ink); }
+  .topics li { border-bottom: 1px solid var(--line); }
+  .topics a { display: flex; gap: var(--sp-4); align-items: baseline; padding: var(--sp-4) 0; color: var(--ink); text-decoration: none; font-weight: 500; }
+  .topics a .label { color: var(--teal-700); }
+  .topics a:hover { color: var(--navy-700); }
+  .h2 { font-size: var(--fs-xl); letter-spacing: -0.025em; margin-bottom: var(--sp-5); }
+  .opps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5); }
+  .opp { background: var(--paper); border: 1px solid var(--line); border-top: 2px solid var(--navy-900); padding: var(--sp-5); }
+  .opp-status { color: var(--teal-700); margin-bottom: var(--sp-3); }
+  .opp h3 { font-size: var(--fs-md); margin-bottom: var(--sp-3); }
+  .opp p:last-child { font-size: var(--fs-sm); color: var(--ink-2); }
+  .checks { list-style: none; display: grid; gap: var(--sp-3); margin-top: var(--sp-4); }
+  .checks li { position: relative; padding-left: 1.6rem; }
+  .checks li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 0.8rem; height: 1px; background: var(--teal-600); }
+  .steps { list-style: none; display: grid; gap: var(--sp-5); }
+  .steps li { display: grid; grid-template-columns: 2.5rem 1fr; gap: var(--sp-3); padding-bottom: var(--sp-5); border-bottom: 1px solid var(--line); }
+  .step-n { font-family: var(--font-mono); color: var(--teal-700); font-size: var(--fs-sm); padding-top: 0.15rem; }
+  .steps h3 { font-size: var(--fs-base); margin-bottom: var(--sp-1); }
+  .steps p { font-size: var(--fs-sm); color: var(--muted); }
+  .contact-band { border-top: 1px solid var(--line); background: var(--steel-100); }
+  .band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-5); padding-block: var(--sp-7); }
+  .band-title { font-size: var(--fs-lg); font-weight: 600; color: var(--navy-900); margin: var(--sp-2) 0 var(--sp-1); }
+  .band .btn { overflow-wrap: anywhere; }
+  @media (max-width: 899px) {
+    .two { grid-template-columns: 1fr; }
+    .opps { grid-template-columns: 1fr; }
+  }
+</style>

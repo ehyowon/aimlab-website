@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PublicationItem from '../components/PublicationItem.astro';
+import PosterItem from '../components/PosterItem.astro';
+import { getLabPublications, getPosters, groupByYear } from '../lib/content';
+import { site } from '../lib/utils';
+
+// Only AIM Lab outputs appear here: confirmed publications and conference posters.
+// The PI's earlier work is linked (Google Scholar / personal website), not listed here.
+const pubs = await getLabPublications();
+const posters = await getPosters();
+const pubYears = groupByYear(pubs);
+const posterOnly = posters.filter((p) => p.data.type === 'poster');
+const talks = posters.filter((p) => p.data.type !== 'poster');
+const total = pubs.length + posters.length;
+const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
+---
+<BaseLayout title="Publication" description="Research outputs of AIM Lab: conference posters, presentations and publications.">
+  <PageHeader
+    label="Publication"
+    title="Publication"
+    lead="Research outputs of AIM Lab, newest first. Names in bold are lab members."
+  >
+    {total > 0 && (
+      <p class="meta">
+        {posterOnly.length > 0 && <span><strong>{plural(posterOnly.length, 'conference poster')}</strong></span>}
+        {talks.length > 0 && <span><strong>{plural(talks.length, 'presentation')}</strong></span>}
+        {pubs.length > 0 && <span><strong>{plural(pubs.length, 'publication')}</strong></span>}
+      </p>
+    )}
+  </PageHeader>
+
+  <section class="section">
+    <div class="container">
+      {total === 0 ? (
+        <div class="empty">
+          <p class="label">Coming soon</p>
+          <p class="empty-title">AIM Lab's research outputs will be listed here.</p>
+          <p class="muted">
+            For Prof. Sooyeon Ji's publications from before AIM Lab, see
+            {site.links.googleScholar && <a href={site.links.googleScholar} target="_blank" rel="noopener">Google Scholar</a>}
+            {site.links.googleScholar && site.links.piWebsite && ' or '}
+            {site.links.piWebsite && <>her <a href={site.links.piWebsite} target="_blank" rel="noopener">personal website</a></>}.
+          </p>
+        </div>
+      ) : (
+        <div class="layout">
+          <aside class="index" aria-label="On this page">
+            <p class="label">Index</p>
+            <ul>
+              {posterOnly.length > 0 && <li><a href="#posters">Conference posters<span>{posterOnly.length}</span></a></li>}
+              {talks.length > 0 && <li><a href="#presentations">Presentations<span>{talks.length}</span></a></li>}
+              {pubs.length > 0 && <li><a href="#papers">Publications<span>{pubs.length}</span></a></li>}
+            </ul>
+          </aside>
+
+          <div class="lists">
+            {posterOnly.length > 0 && (
+              <section class="block" aria-labelledby="posters">
+                <h2 id="posters" class="block-title">Conference Posters</h2>
+                {groupByYear(posterOnly).map(([y, list]) => (
+                  <div class="year">
+                    <h3 class="year-title">{y}</h3>
+                    <div>{list.map((p) => <PosterItem poster={p} />)}</div>
+                  </div>
+                ))}
+              </section>
+            )}
+
+            {talks.length > 0 && (
+              <section class="block" aria-labelledby="presentations">
+                <h2 id="presentations" class="block-title">Presentations</h2>
+                {groupByYear(talks).map(([y, list]) => (
+                  <div class="year">
+                    <h3 class="year-title">{y}</h3>
+                    <div>{list.map((p) => <PosterItem poster={p} />)}</div>
+                  </div>
+                ))}
+              </section>
+            )}
+
+            {pubs.length > 0 && (
+              <section class="block" aria-labelledby="papers">
+                <h2 id="papers" class="block-title">Journal &amp; Conference Publications</h2>
+                {pubYears.map(([y, list]) => (
+                  <div class="year">
+                    <h3 class="year-title">{y}</h3>
+                    <div>{list.map((p) => <PublicationItem pub={p} showYear={false} />)}</div>
+                  </div>
+                ))}
+              </section>
+            )}
+
+            <p class="prior-note muted">
+              Looking for Prof. Ji's work from before AIM Lab? See
+              {site.links.googleScholar && <a href={site.links.googleScholar} target="_blank" rel="noopener">Google Scholar</a>}
+              {site.links.googleScholar && site.links.piWebsite && ' or '}
+              {site.links.piWebsite && <>her <a href={site.links.piWebsite} target="_blank" rel="noopener">personal website</a></>}.
+            </p>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .meta { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); margin-top: var(--sp-5); font-size: var(--fs-sm); color: var(--muted); }
+  .meta strong { color: var(--ink); }
+  .empty { max-width: 46rem; padding: var(--sp-7) 0; }
+  .empty .label { color: var(--teal-700); margin-bottom: var(--sp-3); }
+  .empty-title { font-size: var(--fs-xl); font-weight: 600; letter-spacing: -0.025em; color: var(--navy-900); margin-bottom: var(--sp-3); }
+  .layout { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: clamp(1.5rem, 1rem + 3vw, 4rem); }
+  .index { position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
+  .index ul { list-style: none; margin-top: var(--sp-3); border-left: 1px solid var(--line); }
+  .index a { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 0.4rem 0 0.4rem var(--sp-4); font-size: var(--fs-sm); color: var(--ink-2); text-decoration: none; margin-left: -1px; border-left: 1px solid transparent; }
+  .index a span { font-family: var(--font-mono); color: var(--muted); font-size: var(--fs-xs); }
+  .index a:hover { color: var(--navy-900); border-color: var(--navy-900); }
+  .block + .block { margin-top: var(--sp-8); }
+  .block-title { font-size: var(--fs-xl); letter-spacing: -0.025em; padding-bottom: var(--sp-4); margin-bottom: var(--sp-5); border-bottom: 1px solid var(--ink); }
+  .year { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: var(--sp-5); padding-block: var(--sp-4) var(--sp-5); }
+  .year + .year { border-top: 1px solid var(--line); }
+  .year-title { font-family: var(--font-mono); font-size: var(--fs-md); font-weight: 500; color: var(--navy-900); letter-spacing: 0; }
+  .prior-note { margin-top: var(--sp-8); padding-top: var(--sp-5); border-top: 1px solid var(--line); font-size: var(--fs-sm); }
+  @media (max-width: 899px) {
+    .layout { grid-template-columns: 1fr; }
+    .index { position: static; }
+    .index ul { display: flex; flex-wrap: wrap; gap: var(--sp-2); border: 0; }
+    .index a { padding: 0.3rem 0.6rem; border: 1px solid var(--line); }
+    .year { grid-template-columns: 1fr; gap: var(--sp-3); }
+  }
+</style>

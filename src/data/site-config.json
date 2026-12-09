@@ -1,0 +1,77 @@
+{
+  "_readme": "Central settings for the AIM Lab website. Edit values here; no component or CSS changes are needed. Set a value to null to hide it.",
+
+  "lab": {
+    "name": "AIM Lab",
+    "fullName": null,
+    "_fullName": "Official expansion of 'AIM' — leave null until confirmed by the PI. When set, it appears under the logo and in the footer.",
+    "tagline": "Advancing biomedical discovery through intelligent imaging.",
+    "description": "AIM Lab at Hankuk University of Foreign Studies develops computational imaging and biophysics-informed deep learning methods for biomedical imaging, with a focus on clinically available in-vivo microstructural imaging.",
+    "university": "Hankuk University of Foreign Studies",
+    "universityShort": "HUFS",
+    "universityUrl": "https://www.hufs.ac.kr",
+    "department": "Division of Computer Engineering",
+    "departmentUrl": null,
+    "campus": "Global Campus",
+    "city": "Yongin",
+    "country": "Republic of Korea"
+  },
+
+  "contact": {
+    "email": null,
+    "_email": "Lab-wide email address. While null, the PI's email (below) is used everywhere.",
+    "piName": "Sooyeon Ji",
+    "piTitle": "Assistant Professor",
+    "piEmail": "sueji0221@gmail.com",
+    "office": null,
+    "_office": "e.g. 'Engineering Building, Room 000' — null hides it until confirmed.",
+    "phone": null,
+    "addressLines": [
+      "Hankuk University of Foreign Studies, Global Campus",
+      "81 Oedae-ro, Mohyeon-eup, Cheoin-gu",
+      "Yongin-si, Gyeonggi-do 17035",
+      "Republic of Korea"
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Hankuk+University+of+Foreign+Studies+Global+Campus+Yongin",
+    "mapEmbedUrl": "https://www.google.com/maps?q=Hankuk+University+of+Foreign+Studies+Global+Campus+Yongin&output=embed"
+  },
+
+  "links": {
+    "googleScholar": "https://scholar.google.com/citations?user=oDA8jusAAAAJ",
+    "github": null,
+    "piWebsite": "https://sites.google.com/view/sooyeonji/home"
+  },
+
+  "recruitment": {
+    "enabled": false,
+    "_enabled": "Set to true ONLY after the PI confirms recruitment is open. false hides the banner on every page.",
+    "showOnAllPages": true,
+    "badge": "NOW RECRUITING",
+    "intake": "2027 INTAKE",
+    "title": "Interested in joining AIM Lab?",
+    "description": "We welcome motivated undergraduate and graduate students interested in AI, computational biomedical imaging and interdisciplinary biomedical research.",
+    "buttonText": "Explore opportunities",
+    "buttonUrl": "/join-us/"
+  },
+
+  "publications": {
+    "highlightAuthors": ["Sooyeon Ji", "Hyowon Lee", "Sungjun Choi", "Jiyoon Lim", "Juneha Lee", "Minchae Cho", "지수연", "이효원", "최성준", "임지윤", "이준하", "조민채"],
+    "_highlightAuthors": "Names listed here are shown in bold in every author list (publications and posters). Spell them exactly as they appear in author lists; add new members as they join."
+  },
+
+  "navigation": [
+    { "label": "Research", "href": "/research/" },
+    { "label": "People", "href": "/people/" },
+    { "label": "Publication", "href": "/publications/" },
+    { "label": "News", "href": "/news/" },
+    { "label": "Join Us", "href": "/join-us/" },
+    { "label": "Contact", "href": "/contact/" }
+  ],
+
+  "seo": {
+    "defaultTitle": "AIM Lab — Hankuk University of Foreign Studies",
+    "titleTemplate": "%s · AIM Lab, HUFS",
+    "ogImage": "/og-image.png",
+    "locale": "en_US"
+  }
+}

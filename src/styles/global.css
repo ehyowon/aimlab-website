@@ -1,0 +1,210 @@
+/* =====================================================================
+   AIM Lab — Global styles
+   ===================================================================== */
+@import './variables.css';
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+  font-feature-settings: 'cv11', 'ss01', 'ss03';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main { flex: 1 0 auto; }
+
+img, svg, video { display: block; max-width: 100%; height: auto; }
+
+h1, h2, h3, h4 {
+  color: var(--color-heading);
+  font-weight: 600;
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-tight);
+  margin: 0;
+  text-wrap: balance;
+}
+
+p { margin: 0 0 var(--sp-4); text-wrap: pretty; }
+p:last-child { margin-bottom: 0; }
+
+a {
+  color: var(--color-link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease);
+}
+a:hover { color: var(--teal-700); }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+ul, ol { padding: 0; margin: 0; }
+
+hr { border: 0; border-top: 1px solid var(--line); margin: var(--sp-6) 0; }
+
+::selection { background: var(--teal-200); color: var(--ink); }
+
+/* ---------- Layout primitives ---------- */
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.container--narrow { max-width: calc(var(--container-narrow) + 2 * var(--gutter)); }
+
+.section { padding-block: var(--section-y); }
+.section--alt { background: var(--paper-2); }
+.section--ruled { border-top: 1px solid var(--line); }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--sp-4);
+  top: -100px;
+  z-index: 100;
+  background: var(--navy-900);
+  color: var(--white);
+  padding: var(--sp-2) var(--sp-4);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+}
+.skip-link:focus { top: var(--sp-3); color: var(--white); }
+
+/* ---------- Typographic utilities ---------- */
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.lead {
+  font-size: var(--fs-md);
+  line-height: 1.6;
+  color: var(--ink-2);
+  max-width: 62ch;
+}
+
+.muted { color: var(--muted); }
+
+/* Text link with arrow, used for all secondary CTAs */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font-weight: 500;
+  font-size: var(--fs-sm);
+  color: var(--navy-900);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 2px;
+  transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.link-arrow::after {
+  content: '→';
+  transition: transform var(--dur) var(--ease);
+}
+.link-arrow:hover { color: var(--teal-700); border-color: currentColor; }
+.link-arrow:hover::after { transform: translateX(3px); }
+
+/* Buttons — rectangular, quiet */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 44px;
+  padding: 0.7rem 1.15rem;
+  font: 500 var(--fs-sm) / 1 var(--font-sans);
+  text-decoration: none;
+  border: 1px solid var(--navy-900);
+  border-radius: var(--radius-sm);
+  background: var(--navy-900);
+  color: var(--white);
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.btn:hover { background: var(--navy-700); border-color: var(--navy-700); color: var(--white); }
+.btn--ghost { background: transparent; color: var(--navy-900); border-color: var(--line-strong); }
+.btn--ghost:hover { background: var(--white); color: var(--navy-900); border-color: var(--navy-900); }
+.btn--light { background: var(--white); color: var(--navy-900); border-color: var(--white); }
+.btn--light:hover { background: var(--teal-100); border-color: var(--teal-100); color: var(--navy-900); }
+
+/* Pills for keywords */
+.tag {
+  display: inline-block;
+  font-size: var(--fs-xs);
+  line-height: 1;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--ink-2);
+  background: transparent;
+}
+.tags { display: flex; flex-wrap: wrap; gap: var(--sp-2); list-style: none; }
+
+/* Long-form Markdown */
+.prose { max-width: 68ch; color: var(--ink-2); }
+.prose h2 { font-size: var(--fs-xl); margin: var(--sp-7) 0 var(--sp-4); }
+.prose h3 { font-size: var(--fs-lg); margin: var(--sp-6) 0 var(--sp-3); }
+.prose h2:first-child, .prose h3:first-child { margin-top: 0; }
+.prose ul, .prose ol { padding-left: 1.2em; margin: 0 0 var(--sp-4); }
+.prose li { margin-bottom: var(--sp-2); }
+.prose li::marker { color: var(--teal-600); }
+.prose blockquote {
+  margin: var(--sp-5) 0;
+  padding-left: var(--sp-5);
+  border-left: 2px solid var(--teal-600);
+  color: var(--ink);
+}
+.prose img { margin: var(--sp-5) 0; }
+
+/* Empty / placeholder state */
+.placeholder {
+  border: 1px dashed var(--line-strong);
+  padding: var(--sp-5);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  background: color-mix(in srgb, var(--paper) 60%, transparent);
+}
+.placeholder strong { color: var(--ink-2); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,57 @@
+---
+import { site, url, contactEmail } from '../lib/utils';
+const email = contactEmail();
+const r = site.recruitment;
+---
+<section class="join" aria-labelledby="join-title">
+  <div class="container inner">
+    <div>
+      <p class="label">{r.enabled ? `${r.badge} · ${r.intake}` : 'Join us'}</p>
+      <h2 id="join-title">Curious about intelligent imaging? Build it with us.</h2>
+    </div>
+    <div class="side">
+      <p>
+        We welcome motivated students with backgrounds in computer science, engineering, physics or the life
+        sciences who want to work at the intersection of AI and biomedical imaging.
+      </p>
+      <div class="actions">
+        <a class="btn btn--light" href={url('/join-us/')}>Opportunities at AIM Lab <span aria-hidden="true">→</span></a>
+        {email && <a class="mail" href={`mailto:${email}`}>{email}</a>}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .join {
+    background: var(--navy-900);
+    color: #c9d3e0;
+    position: relative;
+    overflow: hidden;
+  }
+  .join::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(to bottom, transparent 0 11px, rgb(255 255 255 / 0.035) 11px 12px);
+    mask-image: radial-gradient(ellipse 60% 120% at 100% 50%, #000 0%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse 60% 120% at 100% 50%, #000 0%, transparent 70%);
+  }
+  .inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: var(--sp-7);
+    align-items: end;
+    padding-block: clamp(3.5rem, 2rem + 5vw, 6rem);
+  }
+  .label { color: #8fc3cb; margin-bottom: var(--sp-4); }
+  h2 { color: var(--white); font-size: var(--fs-2xl); line-height: var(--lh-tight); letter-spacing: -0.03em; max-width: 18ch; }
+  .side p { font-size: var(--fs-base); max-width: 52ch; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4) var(--sp-5); margin-top: var(--sp-5); }
+  .mail { color: #dfe6ef; font-size: var(--fs-sm); text-decoration: none; border-bottom: 1px solid rgb(255 255 255 / 0.3); }
+  .mail:hover { color: var(--white); border-color: var(--white); }
+  @media (max-width: 899px) {
+    .inner { grid-template-columns: 1fr; gap: var(--sp-5); }
+  }
+</style>

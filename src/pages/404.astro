@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/utils';
+---
+<BaseLayout title="Page not found">
+  <section class="section">
+    <div class="container container--narrow nf">
+      <p class="label">Error 404</p>
+      <h1>Signal not found.</h1>
+      <p class="lead">The page you are looking for does not exist or has moved.</p>
+      <a class="btn" href={url('/')}>Back to the homepage</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf { padding-block: var(--sp-8); }
+  .label { color: var(--teal-700); margin-bottom: var(--sp-4); }
+  h1 { font-size: var(--fs-3xl); letter-spacing: -0.035em; color: var(--navy-900); }
+  .lead { margin: var(--sp-4) 0 var(--sp-6); }
+</style>

@@ -1,0 +1,26 @@
+---
+/**
+ * AIM Lab mark: a disc built from horizontal scan lines — an image being
+ * acquired line by line — with the current line picked out in teal.
+ */
+interface Props { size?: number; inverted?: boolean; class?: string }
+const { size = 34, inverted = false, class: cls } = Astro.props;
+const N = 9;
+const R = 11;
+const lines = Array.from({ length: N }, (_, i) => {
+  const y = -R + ((i + 0.5) * 2 * R) / N;
+  const half = Math.sqrt(Math.max(0, R * R - y * y));
+  return { y: 16 + y, x1: 16 - half, x2: 16 + half, active: i === 5 };
+});
+---
+<svg class={cls} width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <rect width="32" height="32" rx="2" fill={inverted ? '#ffffff' : '#0b1f3a'} />
+  {lines.map((l) => (
+    <line
+      x1={l.x1.toFixed(2)} y1={l.y.toFixed(2)} x2={l.x2.toFixed(2)} y2={l.y.toFixed(2)}
+      stroke={l.active ? '#6fb0ba' : inverted ? '#0b1f3a' : '#ffffff'}
+      stroke-width="1.35" stroke-linecap="round"
+      opacity={l.active ? 1 : 0.92}
+    />
+  ))}
+</svg>

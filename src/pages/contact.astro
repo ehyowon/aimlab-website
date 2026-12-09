@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { site } from '../lib/utils';
+
+const c = site.contact;
+---
+<BaseLayout title="Contact" description="How to reach AIM Lab at Hankuk University of Foreign Studies, Yongin, Republic of Korea.">
+  <PageHeader label="Contact" title="Get in touch" lead="We welcome inquiries from prospective students, collaborators and colleagues." />
+
+  <section class="section">
+    <div class="container grid">
+      <div class="info">
+        <div class="block">
+          <h2 class="label">Laboratory</h2>
+          <p class="big">{site.lab.name}</p>
+          <p>{site.lab.departmentUrl ? <a href={site.lab.departmentUrl} target="_blank" rel="noopener">{site.lab.department}</a> : site.lab.department}<br /><a href={site.lab.universityUrl} target="_blank" rel="noopener">{site.lab.university}</a></p>
+          {c.office && <p>{c.office}</p>}
+        </div>
+        <div class="block">
+          <h2 class="label">Principal Investigator</h2>
+          <p class="big">Prof. {c.piName}</p>
+          <p>{c.piTitle}</p>
+          {c.piEmail && <p><a href={`mailto:${c.piEmail}`}>{c.piEmail}</a></p>}
+        </div>
+        {(c.email || c.phone) && (
+          <div class="block">
+            <h2 class="label">Lab {c.email ? 'email' : ''}{c.email && c.phone ? ' & ' : ''}{c.phone ? 'phone' : ''}</h2>
+            {c.email && <p><a href={`mailto:${c.email}`}>{c.email}</a></p>}
+            {c.phone && <p><a href={`tel:${c.phone.replace(/\s+/g, '')}`}>{c.phone}</a></p>}
+          </div>
+        )}
+        <div class="block">
+          <h2 class="label">Address</h2>
+          <address>{c.addressLines.map((l) => <span>{l}</span>)}</address>
+          <a class="link-arrow" href={c.mapUrl} target="_blank" rel="noopener">Open in Google Maps</a>
+        </div>
+      </div>
+
+      <div class="map">
+        <iframe
+          title={`Map showing ${site.lab.university}, ${site.lab.campus}`}
+          src={c.mapEmbedUrl}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+        <p class="caption">{site.lab.university}, {site.lab.campus} — {site.lab.city}, {site.lab.country}</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(2rem, 1rem + 4vw, 5rem); }
+  .info { display: grid; gap: var(--sp-6); align-content: start; }
+  .block { padding-bottom: var(--sp-5); border-bottom: 1px solid var(--line); }
+  .block .label { margin-bottom: var(--sp-3); color: var(--teal-700); }
+  .big { font-size: var(--fs-lg); font-weight: 600; color: var(--navy-900); letter-spacing: -0.02em; margin-bottom: var(--sp-2); }
+  address { font-style: normal; display: flex; flex-direction: column; margin-bottom: var(--sp-4); }
+  .block p, address { color: var(--ink-2); }
+  .block a { overflow-wrap: anywhere; }
+  .map iframe { width: 100%; aspect-ratio: 4 / 3.4; border: 1px solid var(--line); filter: grayscale(0.85) contrast(1.02); display: block; background: var(--paper-2); }
+  .caption { margin-top: var(--sp-2); font-size: var(--fs-xs); color: var(--muted); }
+  @media (max-width: 899px) { .grid { grid-template-columns: 1fr; } }
+</style>

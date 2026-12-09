@@ -1,0 +1,123 @@
+# =====================================================================
+#  Publications (journal & conference papers)
+# =====================================================================
+#  Every entry needs a `lab:` status. It decides where the paper appears:
+#
+#    lab: confirmed  → AIM Lab output (the lab's contribution is confirmed).
+#                      Shown on the Publication and Research pages,
+#                      and counted as lab work.
+#    lab: prior      → Prof. Ji's work from before AIM Lab (as a student, at
+#                      previous institutions). Never shown as lab work; only
+#                      listed as "Background" on a Research page when the area
+#                      names it in `priorPublications`. Her full history is
+#                      linked via Google Scholar / her personal website.
+#    lab: review     → Connection to AIM Lab unclear. Hidden from the public
+#                      site and listed as a warning when the site is built.
+#                      (This is the default if `lab:` is missing.)
+#
+#  Publication year alone does not make a paper an AIM Lab output.
+#
+#  Conference posters and presentations go in posters.yaml, not here.
+#
+#  Required: id, title, authors, venue, year
+#  Optional: volume, pages, doi, url, pdf, code, thumbnail, category,
+#            researchAreas, note,
+#            equalContribution
+#
+#  • id            – short unique name (never change it once used)
+#  • category      – journal | conference | review | preprint | book | other
+#  • researchAreas – ids of research areas (file names in content/research/)
+#
+#  The six entries below are Prof. Ji's publications from Seoul National
+#  University (2020–2022), taken from her personal website; DOI / volume /
+#  pages verified on Crossref. They are prior work, not AIM Lab output.
+# =====================================================================
+
+- id: ji-2021-quad-contrast
+  lab: prior
+  title: "Quad-Contrast Imaging: Simultaneous Acquisition of Four Contrast-Weighted Images (PD-Weighted, T₂-Weighted, PD-FLAIR and T₂-FLAIR Images) With Synthetic T₁-Weighted Image, T₁- and T₂-Maps"
+  authors: [Sooyeon Ji, Jinhee Jeong, Se-Hong Oh, Yoonho Nam, Seung Hong Choi, Hyeong-Geol Shin, Dongmyung Shin, Woojin Jung, Jongho Lee]
+  venue: IEEE Transactions on Medical Imaging
+  year: 2021
+  volume: "40"
+  pages: "3617–3626"
+  doi: 10.1109/TMI.2021.3093617
+  url: https://ieeexplore.ieee.org/document/9468653
+  category: journal
+
+- id: ji-2022-neuromelanin
+  lab: prior
+  title: "Sandwich spatial saturation for neuromelanin-sensitive MRI: Development and multi-center trial"
+  authors: [Sooyeon Ji, Eun-Jung Choi, Beomseok Sohn, Kyoungwon Baik, Na-Young Shin, Won-Jin Moon, Seongbeom Park, Soohwa Song, Phil Hyu Lee, Dong Hoon Shin, Se-Hong Oh, Eung Yeop Kim, Jongho Lee]
+  venue: NeuroImage
+  year: 2022
+  volume: "264"
+  pages: "119706"
+  doi: 10.1016/j.neuroimage.2022.119706
+  url: https://www.sciencedirect.com/science/article/pii/S1053811922008278
+  category: journal
+
+- id: ji-2022-synthetic-mri
+  lab: prior
+  title: "Synthetic MRI: Technologies and applications in neuroradiology"
+  authors: [Sooyeon Ji, Dongjin Yang, Jongho Lee, Seung Hong Choi, Hyeonjin Kim, Koung Mi Kang]
+  equalContribution: [Sooyeon Ji, Dongjin Yang]
+  venue: Journal of Magnetic Resonance Imaging
+  year: 2022
+  volume: "55"
+  pages: "1013–1025"
+  doi: 10.1002/jmri.27440
+  url: https://onlinelibrary.wiley.com/doi/full/10.1002/jmri.27440
+  category: review
+
+- id: shin-2020-deeprfslr
+  lab: prior
+  title: "Deep Reinforcement Learning Designed Shinnar-Le Roux RF Pulse Using Root-Flipping: DeepRFSLR"
+  authors: [Dongmyung Shin, Sooyeon Ji, Doohee Lee, Jieun Lee, Se-Hong Oh, Jongho Lee]
+  venue: IEEE Transactions on Medical Imaging
+  year: 2020
+  volume: "39"
+  pages: "4391–4400"
+  doi: 10.1109/TMI.2020.3018508
+  url: https://ieeexplore.ieee.org/document/9174664
+  category: journal
+
+- id: an-2021-deepresp
+  lab: prior
+  title: "DeepResp: Deep learning solution for respiration-induced B0 fluctuation artifacts in multi-slice GRE"
+  authors: [Hongjun An, Hyeong-Geol Shin, Sooyeon Ji, Woojin Jung, Se-Hong Oh, Dongmyung Shin, Juhyung Park, Jongho Lee]
+  venue: NeuroImage
+  year: 2021
+  volume: "224"
+  pages: "117432"
+  doi: 10.1016/j.neuroimage.2020.117432
+  url: https://www.sciencedirect.com/science/article/pii/S1053811920309174
+  category: journal
+
+- id: lee-2021-glymphatic
+  lab: prior
+  title: "Contrast-enhanced MRI T1 Mapping for Quantitative Evaluation of Putative Dynamic Glymphatic Activity in the Human Brain in Sleep-Wake States"
+  authors: [Sanghyup Lee, Roh-Eul Yoo, Seung Hong Choi, Se-Hong Oh, Sooyeon Ji, Jongho Lee, Ki Young Huh, Ji Ye Lee, Inpyeong Hwang, Koung Mi Kang, Tae Jin Yun, Ji-hoon Kim, Chul-Ho Sohn]
+  equalContribution: [Sanghyup Lee, Roh-Eul Yoo]
+  venue: Radiology
+  year: 2021
+  volume: "300"
+  pages: "661–668"
+  doi: 10.1148/radiol.2021203784
+  url: https://pubs.rsna.org/doi/10.1148/radiol.2021203784
+  category: journal
+
+# ---------------------------------------------------------------------
+# TEMPLATE — copy everything below (remove the leading "# ") and edit.
+# ---------------------------------------------------------------------
+# - id: lastname-2027-keyword
+#   lab: confirmed            # confirmed | prior | review
+#   title: "Paper title"
+#   authors: [First Author, Second Author, Sooyeon Ji]
+#   venue: Journal or Conference Name
+#   year: 2027
+#   doi: 10.xxxx/xxxxx
+#   url: https://doi.org/10.xxxx/xxxxx
+#   pdf: /papers/lastname-2027.pdf
+#   category: journal
+#   researchAreas: [microstructural-imaging]

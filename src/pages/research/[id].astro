@@ -1,0 +1,111 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import SciVisual from '../../components/SciVisual.astro';
+import PublicationItem from '../../components/PublicationItem.astro';
+import PosterItem from '../../components/PosterItem.astro';
+import { getResearch, getPriorPublications, getOutputsForArea } from '../../lib/content';
+import { url } from '../../lib/utils';
+
+export async function getStaticPaths() {
+  const areas = await getResearch();
+  return areas.map((area, i) => ({ params: { id: area.id }, props: { area, index: i, all: areas } }));
+}
+
+const { area, index, all } = Astro.props;
+const { Content } = await render(area);
+const d = area.data;
+const outputs = await getOutputsForArea(area.id);
+const prior = (await getPriorPublications()).filter((p) => d.priorPublications.includes(p.id));
+const next = all[(index + 1) % all.length];
+---
+<BaseLayout title={d.title} description={d.summary}>
+  <PageHeader label={`Research · ${String(index + 1).padStart(2, '0')}`} title={d.title} lead={d.summary}>
+    {d.keywords.length > 0 && <ul class="tags kw">{d.keywords.map((k) => <li class="tag">{k}</li>)}</ul>}
+  </PageHeader>
+
+  <section class="section">
+    <div class="container layout">
+      <div class="main">
+        <div class="prose"><Content /></div>
+
+        {d.projects.length > 0 && (
+          <>
+            <h2 class="sub">Projects</h2>
+            <ul class="projects">
+              {d.projects.map((p) => (
+                <li>
+                  <h3>{p.url ? <a href={p.url} target="_blank" rel="noopener">{p.title}</a> : p.title}</h3>
+                  {p.status && <p class="label">{p.status}</p>}
+                  {p.description && <p>{p.description}</p>}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+
+        {outputs.count > 0 && (
+          <>
+            <h2 class="sub">AIM Lab outputs</h2>
+            <div>
+              {outputs.pubs.map((p) => <PublicationItem pub={p} />)}
+              {outputs.posters.map((p) => <PosterItem poster={p} />)}
+            </div>
+          </>
+        )}
+
+        {prior.length > 0 && (
+          <>
+            <h2 class="sub">Background: the PI's earlier work</h2>
+            <p class="muted small">Publications by Prof. Sooyeon Ji from before AIM Lab that inform this direction.</p>
+            <div>{prior.map((p) => <PublicationItem pub={p} compact />)}</div>
+          </>
+        )}
+      </div>
+      <aside class="side">
+        <SciVisual kind={d.visual} image={d.image} alt={d.imageAlt} />
+        <p class="caption">{d.image ? d.imageAlt : 'Generated illustration — not experimental data.'}</p>
+        <nav class="others" aria-label="Other research areas">
+          <p class="label">All research areas</p>
+          <ul>
+            {all.map((a) => (
+              <li><a href={url(`/research/${a.id}/`)} aria-current={a.id === area.id ? 'page' : undefined}>{a.data.title}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </aside>
+    </div>
+  </section>
+
+  <div class="container next-wrap">
+    <a class="next" href={url(`/research/${next.id}/`)}>
+      <span class="label">Next research area</span>
+      <span class="next-title">{next.data.title} →</span>
+    </a>
+  </div>
+</BaseLayout>
+
+<style>
+  .kw { margin-top: var(--sp-5); }
+  .layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(2rem, 1rem + 4vw, 5rem); }
+  .side { position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
+  .caption { margin-top: var(--sp-2); font-size: var(--fs-xs); color: var(--muted); }
+  .sub { font-size: var(--fs-lg); margin: var(--sp-8) 0 var(--sp-5); padding-top: var(--sp-5); border-top: 1px solid var(--ink); }
+  .small { font-size: var(--fs-sm); margin: calc(-1 * var(--sp-3)) 0 var(--sp-5); }
+  .projects { list-style: none; display: grid; gap: var(--sp-5); }
+  .projects h3 { font-size: var(--fs-md); }
+  .others { margin-top: var(--sp-6); padding-top: var(--sp-5); border-top: 1px solid var(--line); }
+  .others ul { list-style: none; margin-top: var(--sp-3); display: grid; gap: var(--sp-2); }
+  .others a { font-size: var(--fs-sm); color: var(--ink-2); text-decoration: none; }
+  .others a:hover { color: var(--navy-900); text-decoration: underline; }
+  .others a[aria-current='page'] { color: var(--navy-900); font-weight: 600; }
+  .next-wrap { padding-bottom: var(--section-y); }
+  .next { display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-6) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-decoration: none; }
+  .next-title { font-size: var(--fs-xl); font-weight: 600; color: var(--navy-900); letter-spacing: -0.02em; }
+  .next:hover .next-title { color: var(--teal-700); }
+  @media (max-width: 899px) {
+    .layout { grid-template-columns: 1fr; }
+    .side { position: static; order: -1; max-width: 520px; }
+  }
+</style>

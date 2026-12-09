@@ -1,0 +1,41 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getNews, NEWS_LABELS } from '../../lib/content';
+import { url, newsDate, newsIsoDate } from '../../lib/utils';
+
+export async function getStaticPaths() {
+  const news = await getNews();
+  return news
+    .filter((n) => n.body && n.body.trim().length > 0)
+    .map((item) => ({ params: { id: item.id }, props: { item } }));
+}
+const { item } = Astro.props;
+const { Content } = await render(item);
+const d = item.data;
+---
+<BaseLayout title={d.title} description={d.description} type="article" image={d.image ?? undefined}>
+  <article class="section">
+    <div class="container container--narrow">
+      <a class="back" href={url('/news/')}>← All news</a>
+      <p class="label meta">
+        <time datetime={newsIsoDate(d)}>{newsDate(d)}</time> · {NEWS_LABELS[d.category]}
+      </p>
+      <h1>{d.title}</h1>
+      <p class="lead">{d.description}</p>
+      {d.image && <img class="hero-img" src={url(d.image)} alt={d.imageAlt ?? ''} />}
+      <div class="prose body"><Content /></div>
+      {d.link && <p class="ext"><a class="link-arrow" href={d.link} target="_blank" rel="noopener">{d.linkText ?? 'External link'}</a></p>}
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .back { display: inline-block; font-size: var(--fs-sm); text-decoration: none; margin-bottom: var(--sp-6); }
+  .meta { color: var(--teal-700); margin-bottom: var(--sp-4); }
+  h1 { font-size: var(--fs-2xl); line-height: var(--lh-tight); letter-spacing: -0.03em; }
+  .lead { margin-top: var(--sp-4); padding-bottom: var(--sp-6); border-bottom: 1px solid var(--line); }
+  .hero-img { margin-top: var(--sp-6); width: 100%; border: 1px solid var(--line); }
+  .body { margin-top: var(--sp-6); font-size: var(--fs-md); }
+  .ext { margin-top: var(--sp-6); }
+</style>

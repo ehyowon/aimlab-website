@@ -1,0 +1,94 @@
+---
+import Logo from './Logo.astro';
+import { site, url, contactEmail } from '../lib/utils';
+
+const email = contactEmail();
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container grid">
+    <div class="col brand-col">
+      <a class="brand" href={url('/')}>
+        <Logo size={36} inverted />
+        <span class="name">{site.lab.name}</span>
+      </a>
+      {site.lab.fullName && <p class="full">{site.lab.fullName}</p>}
+      <p class="desc">
+        {site.lab.department}<br />
+        {site.lab.university}
+      </p>
+    </div>
+
+    <div class="col">
+      <h2 class="label">Visit</h2>
+      <address>
+        {site.contact.addressLines.map((l) => <span>{l}</span>)}
+      </address>
+      <a class="flink" href={site.contact.mapUrl} target="_blank" rel="noopener">Open in Google Maps ↗</a>
+    </div>
+
+    <div class="col">
+      <h2 class="label">Contact</h2>
+      <ul class="list">
+        {email && <li><a class="flink" href={`mailto:${email}`}>{email}</a></li>}
+        {site.links.googleScholar && <li><a class="flink" href={site.links.googleScholar} target="_blank" rel="noopener">Google Scholar ↗</a></li>}
+        {site.links.github && <li><a class="flink" href={site.links.github} target="_blank" rel="noopener">GitHub ↗</a></li>}
+        <li><a class="flink" href={url('/join-us/')}>Join the lab</a></li>
+      </ul>
+    </div>
+
+    <nav class="col" aria-label="Footer">
+      <h2 class="label">Explore</h2>
+      <ul class="list">
+        {site.navigation.map((n) => <li><a class="flink" href={url(n.href)}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+
+  <div class="container base">
+    <p>© {year} {site.lab.name}, {site.lab.university}.</p>
+    <p><a class="flink" href={site.lab.universityUrl} target="_blank" rel="noopener">{site.lab.universityShort} ↗</a></p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--navy-950);
+    color: #c3cddb;
+    font-size: var(--fs-sm);
+    margin-top: auto;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1.2fr 1fr 0.8fr;
+    gap: var(--sp-6);
+    padding-block: var(--sp-8) var(--sp-7);
+  }
+  .brand { display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--white); }
+  .name { font-size: 1.25rem; font-weight: 650; letter-spacing: -0.02em; }
+  .full { margin: var(--sp-3) 0 0; color: var(--white); }
+  .desc { margin-top: var(--sp-4); line-height: 1.6; }
+  .label { color: #8a9ab0; margin-bottom: var(--sp-4); font-size: 0.6875rem; letter-spacing: var(--tracking-label); }
+  address { font-style: normal; display: flex; flex-direction: column; line-height: 1.6; margin-bottom: var(--sp-3); }
+  .list { list-style: none; display: grid; gap: 0.45rem; }
+  .flink { color: #dfe6ef; text-decoration: none; border-bottom: 1px solid transparent; transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease); overflow-wrap: anywhere; }
+  .flink:hover { color: var(--white); border-color: #6fb0ba; }
+  .base {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    padding-block: var(--sp-5);
+    border-top: 1px solid rgb(255 255 255 / 0.1);
+    color: #8a9ab0;
+    font-size: var(--fs-xs);
+  }
+  .base p { margin: 0; }
+  @media (max-width: 899px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .brand-col { grid-column: 1 / -1; }
+  }
+  @media (max-width: 520px) {
+    .grid { grid-template-columns: 1fr; gap: var(--sp-5); padding-top: var(--sp-7); }
+    .base { flex-direction: column; gap: var(--sp-2); }
+  }
+</style>

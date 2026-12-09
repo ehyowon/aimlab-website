@@ -1,0 +1,103 @@
+---
+/**
+ * People — compact directory: Principal Investigator, Current Students, Alumni.
+ * Each person is a file in src/content/people/ (group: pi | student | alumni).
+ * The PI's full academic background is linked (personal website, Google Scholar).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Portrait from '../components/Portrait.astro';
+import PersonCard from '../components/PersonCard.astro';
+import IconLinks from '../components/IconLinks.astro';
+import { getPeople, GROUP_LABELS } from '../lib/content';
+import { site } from '../lib/utils';
+
+const people = await getPeople();
+const pi = people.find((p) => p.data.group === 'pi');
+const students = people.filter((p) => p.data.group === 'student');
+const alumni = people.filter((p) => p.data.group === 'alumni');
+const scholar = pi?.data.scholar ?? site.links.googleScholar;
+const personalSite = pi?.data.website ?? site.links.piWebsite;
+
+const sections = [
+  pi && { id: 'pi', label: GROUP_LABELS.pi },
+  students.length > 0 && { id: 'students', label: GROUP_LABELS.student },
+  alumni.length > 0 && { id: 'alumni', label: GROUP_LABELS.alumni },
+].filter(Boolean) as { id: string; label: string }[];
+---
+<BaseLayout title="People" description="Members of AIM Lab at Hankuk University of Foreign Studies: principal investigator, current students and alumni.">
+  <PageHeader label="People" title="People">
+    {sections.length > 1 && (
+      <nav class="toc" aria-label="On this page">
+        {sections.map((s) => <a href={`#${s.id}`}>{s.label}</a>)}
+      </nav>
+    )}
+  </PageHeader>
+
+  <div class="container directory">
+    {pi && (
+      <section class="group" id="pi" aria-labelledby="g-pi">
+        <h2 id="g-pi" class="group-title">{GROUP_LABELS.pi}</h2>
+        <div class="pi">
+          <div class="pi-photo"><Portrait photo={pi.data.photo} name={pi.data.name} eager /></div>
+          <div class="pi-info">
+            <p class="pi-name">
+              Prof. {pi.data.name}
+              {pi.data.nameNative && <span class="native" lang="ko">{pi.data.nameNative}</span>}
+            </p>
+            <p class="pi-title">{site.contact.piTitle}</p>
+            <p class="pi-dept">{site.lab.department}<br />{site.lab.university}</p>
+            {(personalSite || scholar) && (
+              <IconLinks name={`Prof. ${pi.data.name}`} website={personalSite} scholar={scholar} align="start" />
+            )}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {students.length > 0 && (
+      <section class="group" id="students" aria-labelledby="g-students">
+        <h2 id="g-students" class="group-title">{GROUP_LABELS.student}</h2>
+        <div class="grid">{students.map((m) => <PersonCard person={m} />)}</div>
+      </section>
+    )}
+
+    {alumni.length > 0 && (
+      <section class="group" id="alumni" aria-labelledby="g-alumni">
+        <h2 id="g-alumni" class="group-title">{GROUP_LABELS.alumni}</h2>
+        <div class="grid">{alumni.map((m) => <PersonCard person={m} />)}</div>
+      </section>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .toc { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); margin-top: var(--sp-5); }
+  .toc a { font-size: var(--fs-sm); font-weight: 500; color: var(--ink-2); text-decoration: none; padding-bottom: 2px; border-bottom: 1px solid var(--line-strong); }
+  .toc a:hover { color: var(--navy-900); border-color: var(--navy-900); }
+
+  .directory { padding-block: var(--sp-7) var(--section-y); }
+  .group + .group { margin-top: var(--sp-8); }
+  .group-title {
+    font-size: var(--fs-lg);
+    letter-spacing: -0.02em;
+    padding-bottom: var(--sp-3);
+    margin-bottom: var(--sp-5);
+    border-bottom: 1px solid var(--ink);
+  }
+
+  /* Same portrait width everywhere: PI photo matches a student card */
+  .pi { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: var(--sp-6); align-items: center; }
+  .pi-name { margin: 0; font-size: var(--fs-xl); font-weight: 600; letter-spacing: -0.025em; color: var(--ink); line-height: 1.25; }
+  .native { display: inline-block; white-space: nowrap; font-weight: 400; color: var(--muted); font-size: 0.75em; margin-left: 0.5rem; letter-spacing: 0; }
+  .pi-title { margin: var(--sp-2) 0 0; color: var(--teal-700); font-weight: 500; }
+  .pi-dept { margin: var(--sp-1) 0 0; font-size: var(--fs-sm); color: var(--muted); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, 168px); gap: var(--sp-6) var(--sp-5); }
+
+  @media (max-width: 520px) {
+    .pi { grid-template-columns: 120px minmax(0, 1fr); gap: var(--sp-4); align-items: start; }
+    .pi-name { font-size: var(--fs-lg); }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-4); }
+  }
+</style>

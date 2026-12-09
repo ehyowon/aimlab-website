@@ -1,0 +1,34 @@
+---
+/**
+ * Student / alumni card: portrait (or silhouette placeholder), name, and —
+ * only when filled in the person's file — position and contact links.
+ */
+import Portrait from './Portrait.astro';
+import IconLinks from './IconLinks.astro';
+import type { Person } from '../lib/content';
+
+interface Props { person: Person }
+const { person } = Astro.props;
+const p = person.data;
+const isKo = (s: string) => /[가-힣]/.test(s);
+
+---
+<article class="person">
+  <Portrait photo={p.photo} name={p.name} />
+  <div class="info">
+    <h3 class="name">
+      <span lang={isKo(p.name) ? 'ko' : undefined}>{p.name}</span>
+      {p.nameNative && <span class="native" lang={isKo(p.nameNative) ? 'ko' : undefined}>{p.nameNative}</span>}
+    </h3>
+    {p.position && <p class="position">{p.position}</p>}
+    <IconLinks name={p.name} website={p.website} email={p.email} scholar={p.scholar} github={p.github} linkedin={p.linkedin} />
+  </div>
+</article>
+
+<style>
+  .person { display: flex; flex-direction: column; gap: var(--sp-3); }
+  .info { text-align: center; }
+  .name { font-size: var(--fs-base); font-weight: 600; display: flex; flex-direction: column; line-height: 1.35; }
+  .native { font-weight: 400; color: var(--muted); font-size: var(--fs-sm); }
+  .position { margin: var(--sp-1) 0 0; font-size: var(--fs-xs); color: var(--teal-700); }
+</style>

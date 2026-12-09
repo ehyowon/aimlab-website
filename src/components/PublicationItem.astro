@@ -1,0 +1,80 @@
+---
+import type { Publication } from '../lib/content';
+import { site, url, doiUrl } from '../lib/utils';
+
+interface Props { pub: Publication; compact?: boolean; showYear?: boolean }
+const { pub, compact = false, showYear = true } = Astro.props;
+const p = pub.data;
+const highlight = new Set(site.publications.highlightAuthors);
+const equal = new Set(p.equalContribution);
+const primary = p.url ?? (p.doi ? doiUrl(p.doi) : null);
+const CAT: Record<string, string> = { review: 'Review', conference: 'Conference', preprint: 'Preprint', book: 'Book chapter', other: 'Other' };
+const details = [p.volume && `vol. ${p.volume}`, p.pages && `pp. ${p.pages}`].filter(Boolean).join(', ');
+---
+<article class:list={['pub', { compact, 'has-thumb': !compact && p.thumbnail }]} id={pub.id}>
+  {!compact && p.thumbnail && (
+    <img class="thumb" src={url(p.thumbnail)} alt={`Figure from ${p.title}`} width="160" height="120" loading="lazy" decoding="async" />
+  )}
+  <div class="body">
+  <h3 class="title">
+    {primary ? <a href={primary} target="_blank" rel="noopener">{p.title}</a> : p.title}
+  </h3>
+  <p class="authors">
+    {p.authors.map((a, i) => (
+      <Fragment>
+        <span class:list={{ me: highlight.has(a) }}>{a}{equal.has(a) && <sup title="Equal contribution">†</sup>}</span>{i < p.authors.length - 1 && ', '}
+      </Fragment>
+    ))}
+  </p>
+  <p class="venue">
+    <em>{p.venue}</em>{!compact && details && <span>, {details}</span>}{showYear && <span>, {p.year}</span>}
+    {CAT[p.category] && <span class="cat">{CAT[p.category]}</span>}
+  </p>
+  {!compact && (
+    <p class="links">
+      {p.doi && <a href={doiUrl(p.doi)} target="_blank" rel="noopener">DOI<span class="visually-hidden">: {p.doi}</span></a>}
+      {p.url && <a href={p.url} target="_blank" rel="noopener">Paper</a>}
+      {p.pdf && <a href={url(p.pdf)} target="_blank" rel="noopener">PDF</a>}
+      {p.code && <a href={p.code} target="_blank" rel="noopener">Code</a>}
+      {equal.size > 0 && <span class="note">† Equal contribution</span>}
+      {p.note && <span class="note">{p.note}</span>}
+    </p>
+  )}
+  </div>
+</article>
+
+<style>
+  .pub { padding-block: var(--sp-5); border-bottom: 1px solid var(--line); }
+  .pub:first-child { padding-top: 0; }
+  .pub.has-thumb { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: var(--sp-5); align-items: start; }
+  .thumb { width: 160px; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line); background: var(--paper-2); }
+  @media (max-width: 560px) {
+    .pub.has-thumb { grid-template-columns: 96px minmax(0, 1fr); gap: var(--sp-4); }
+    .thumb { width: 96px; }
+  }
+  .title { font-size: var(--fs-md); font-weight: 600; line-height: 1.4; letter-spacing: -0.012em; max-width: 72ch; }
+  .title a { color: var(--ink); text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 240ms var(--ease), color var(--dur) var(--ease); }
+  .title a:hover { color: var(--navy-700); background-size: 100% 1px; }
+  .authors { margin: var(--sp-2) 0 0; font-size: var(--fs-sm); color: var(--ink-2); line-height: 1.55; max-width: 80ch; }
+  .me { color: var(--ink); font-weight: 600; }
+  sup { font-size: 0.7em; color: var(--muted); margin-left: 1px; }
+  .venue { margin: var(--sp-1) 0 0; font-size: var(--fs-sm); color: var(--muted); }
+  .venue em { color: var(--navy-700); font-style: italic; }
+  .cat {
+    display: inline-block;
+    margin-left: var(--sp-3);
+    padding: 0.1rem 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border: 1px solid var(--line-strong);
+    color: var(--muted);
+    vertical-align: 1px;
+  }
+  .links { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; margin: var(--sp-3) 0 0; font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: 0.03em; }
+  .links a { color: var(--teal-700); text-decoration: none; text-transform: uppercase; border-bottom: 1px solid var(--teal-200); }
+  .links a:hover { color: var(--navy-900); border-color: var(--navy-900); }
+  .note { color: var(--muted); }
+  .compact .title { font-size: var(--fs-base); }
+</style>

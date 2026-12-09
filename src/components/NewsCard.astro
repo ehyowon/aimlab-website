@@ -1,0 +1,50 @@
+---
+import type { NewsItem } from '../lib/content';
+import { NEWS_LABELS } from '../lib/content';
+import { url, newsDate, newsIsoDate } from '../lib/utils';
+
+interface Props { item: NewsItem; layout?: 'row' | 'card' }
+const { item, layout = 'row' } = Astro.props;
+const d = item.data;
+const hasBody = Boolean(item.body && item.body.trim().length > 0);
+const href = hasBody ? url(`/news/${item.id}/`) : d.link ?? null;
+const external = !hasBody && Boolean(d.link);
+---
+<article class:list={['news', layout]}>
+  <p class="meta">
+    <time datetime={newsIsoDate(d)}>{newsDate(d)}</time>
+    <span class="cat">{NEWS_LABELS[d.category]}</span>
+  </p>
+  <div class="content">
+    {d.image && layout === 'row' && (
+      <img class="thumb" src={url(d.image)} alt={d.imageAlt ?? ''} loading="lazy" decoding="async" />
+    )}
+    <h3>
+      {href ? <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>{d.title}</a> : d.title}
+    </h3>
+    <p class="desc">{d.description}</p>
+    {d.link && hasBody && layout === 'row' && (
+      <a class="ext" href={d.link} target="_blank" rel="noopener">{d.linkText ?? 'External link'} ↗</a>
+    )}
+  </div>
+</article>
+
+<style>
+  .news { border-top: 1px solid var(--line); padding-block: var(--sp-5); }
+  .row { display: grid; grid-template-columns: 11rem 1fr; gap: var(--sp-5); }
+  .meta { margin: 0; display: flex; flex-direction: column; gap: 0.3rem; font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: 0.03em; color: var(--muted); }
+  .meta time { color: var(--ink); font-weight: 500; }
+  .cat { text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--teal-700); }
+  h3 { font-size: var(--fs-md); line-height: 1.35; }
+  h3 a { color: var(--ink); text-decoration: none; }
+  h3 a:hover { color: var(--navy-700); text-decoration: underline; text-decoration-thickness: 1px; }
+  .desc { margin-top: var(--sp-2); color: var(--muted); font-size: var(--fs-sm); max-width: 70ch; }
+  .thumb { width: 100%; max-width: 420px; aspect-ratio: 16/9; object-fit: cover; margin-bottom: var(--sp-4); border: 1px solid var(--line); }
+  .ext { display: inline-block; margin-top: var(--sp-3); font-size: var(--fs-sm); }
+  .card { display: flex; flex-direction: column; gap: var(--sp-3); }
+  .card .meta { flex-direction: row; gap: var(--sp-3); }
+  @media (max-width: 640px) {
+    .row { grid-template-columns: 1fr; gap: var(--sp-2); }
+    .row .meta { flex-direction: row; gap: var(--sp-3); }
+  }
+</style>
